@@ -1,4 +1,4 @@
-import 'package:counter_bloc/counter_cubit.dart';
+import 'package:counter_bloc/counter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,7 +14,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       lazy: false,
-      create: (context) => CounterCubit(),
+      // create: (context) => CounterCubit(),
+      create: (context) => CounterBloc(),
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
@@ -46,7 +47,8 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final counterCubit = context.read<CounterCubit>();
+    // final counterCubit = context.read<CounterCubit>();
+    final counterBloc = context.read<CounterBloc>();
 
     return Scaffold(
       appBar: AppBar(title: Text('Counter App')),
@@ -56,7 +58,15 @@ class MyHomePage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('Valor actual del contador:'),
-            BlocBuilder<CounterCubit, int>(
+            // BlocBuilder<CounterCubit, int>(
+            //   builder: (context, state) {
+            //     return Text(
+            //       '$state',
+            //       style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+            //     );
+            //   },
+            // ),
+            BlocBuilder<CounterBloc, int>(
               builder: (context, state) {
                 return Text(
                   '$state',
@@ -69,7 +79,8 @@ class MyHomePage extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          counterCubit.increment();
+          // counterCubit.increment();
+          counterBloc.add(IncrementEvent());
         },
         child: Icon(Icons.add),
       ),
